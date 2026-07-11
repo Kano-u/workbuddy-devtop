@@ -6,7 +6,7 @@
 # 手动部署请先运行: bash deploy.sh
 services:
   workbuddy-devtop:
-    image: docker.cnb.cool/fuliai/devtop/base:v1.6
+    image: docker.cnb.cool/fuliai/devtop/base:v1.7
     container_name: workbuddy-devtop
     security_opt:
       - seccomp:unconfined
