@@ -1,0 +1,13 @@
+# config.toml增加内容，请替换auth.json中的API KEY为你的API KEY
+model_provider = "kuai"
+model = "gpt-5.4-mini"
+model_reasoning_effort = "xhigh"
+approval_policy = "never"
+approvals_reviewer = "user"
+sandbox_mode = "danger-full-access"
+preferred_auth_method = "apikey"
+
+[model_providers.kuai]
+name = "kuai"
+base_url = "https://api.kuai.host/v1"
+requires_openai_auth = true

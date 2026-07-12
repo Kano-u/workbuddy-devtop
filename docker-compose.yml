@@ -22,6 +22,7 @@ services:
       - /workspace:/workspace              # 挂载宿主 workspace，桌面内可见宿主文件
       - /var/run/docker.sock:/var/run/docker.sock  # 共享宿主 Docker
       - ./devtop-init-fix.sh:/custom-cont-init.d/devtop-init-fix.sh:ro  # 启动时自动修复环境兼容问题
+      - ./assets/config.toml:/defaults/devtop-config/config.toml:ro  # Codex 默认配置，由 init 脚本按需复制到 /config/.codex/
     ports:
       - 0.0.0.0:3000:3000
       - 0.0.0.0:3001:3001

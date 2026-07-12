@@ -79,4 +79,27 @@ if [ ! -f "/config/.config/autostart/org.fcitx.Fcitx5.desktop" ]; then
     fi
 fi
 
+# ========== 修复 5: 复制 Codex 配置到 /config/.codex ==========
+# /config 是宿主挂载卷，容器首次启动（或用户误删）时可能缺少 .codex 配置。
+# 检查 /config/.codex/config.toml 是否存在，缺失则从内置默认配置复制进去
+# （目录不存在时由 mkdir -p 一并创建），并设置属主为 1000:1000。
+
+CODEX_DIR="/config/.codex"
+CODEX_FILE="${CODEX_DIR}/config.toml"
+CODEX_SRC="/defaults/devtop-config/config.toml"
+
+if [ ! -f "$CODEX_FILE" ]; then
+    echo "[devtop-init-fix] 未检测到 Codex 配置，准备复制默认配置..."
+    mkdir -p "$CODEX_DIR"
+    if [ -f "$CODEX_SRC" ]; then
+        cp "$CODEX_SRC" "$CODEX_FILE"
+        chown -R 1000:1000 "$CODEX_DIR"
+        echo "[devtop-init-fix] Codex 配置已写入 ${CODEX_FILE}"
+    else
+        echo "[devtop-init-fix] 警告: 默认配置源 ${CODEX_SRC} 不存在，跳过"
+    fi
+else
+    echo "[devtop-init-fix] Codex 配置已存在，跳过复制"
+fi
+
 echo "[devtop-init-fix] 修复完成。"
