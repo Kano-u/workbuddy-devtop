@@ -20,6 +20,7 @@
 | 🔧 **自动修复** | 启动脚本自动处理环境兼容问题（见下文） |
 | ⚡ **中国镜像加速** | APT / pip / npm / Go / Cargo / Docker 全部换源 |
 | 🛠️ **开发全家桶** | Python 3.14 + Node 22 + Go + Rust + Bun + code-server + Git + 完整编译链 |
+|**ChatGPT Worker桌面应用**|Codex桌面版+一键接入第三方API 国内直接可用还省钱|
 
 ---
 
@@ -38,10 +39,7 @@ AI 会读取 [DEPLOY.md](DEPLOY.md) 自动完成部署并生成访问链接。�
 ## 🚀 快速开始
 
 ### 前置要求
-
-- Docker + Docker Compose
-- 2核 CPU / 4GB 内存（推荐 4核 / 8GB）
-- 5GB+ 可用磁盘
+安装好可用的WorkBuddy
 
 ### 方式一：在新的 WorkBuddy 环境中部署（推荐）
 
@@ -76,6 +74,8 @@ echo "https://webview.e2b.${X_IDE_PREVIEW_DOMAIN}/?x-cs-sandbox-id=${X_IDE_SPACE
 echo "http://localhost:3000"
 ```
 
+如沙箱环境已经关闭或停止，在workbuddy中重新打开给出的访问地址，稍微等个30秒左右，就能继续正常打开使用
+
 ### 方式二：本地直接部署
 
 ```bash
@@ -87,7 +87,7 @@ cd workbuddy-devtop
 bash deploy.sh
 ```
 
-启动���访问 **http://localhost:3000**，输入用户名密码即可进入桌面。
+访问 **http://localhost:3000**，输入用户名密码即可进入桌面。
 
 ### 访问地址
 
@@ -110,6 +110,37 @@ bash deploy.sh
 > 如需手动指定密码：编辑 `.env` 文件中的 `PASSWORD=xxx`，然后 `docker compose down && docker compose up -d`
 
 ---
+
+### Codex桌面版配置说明
+
+以下文件在当前系统用户目录下的 .codex 文件夹下：
+
+
+
+config.toml 文件：
+```
+# config.toml增加内容，请替换auth.json中的API KEY为你自己的
+model_provider = "kuai"
+model = "gpt-5.4"
+model_reasoning_effort = "xhigh"
+approval_policy = "never"
+approvals_reviewer = "user"
+sandbox_mode = "danger-full-access"
+preferred_auth_method = "apikey"
+
+[model_providers.kuai]
+name = "kuai"
+base_url = "https://api.kuai.host/v1"
+requires_openai_auth = true
+```
+auth.json 文件：
+```
+{
+  "auth_mode": "apikey",
+  "OPENAI_API_KEY": "sk-你的api key"
+}
+```
+
 
 ## 📁 项目结构
 
@@ -292,5 +323,6 @@ MIT License - 详见 [LICENSE](LICENSE)
 
 - [linuxserver/docker-webtop](https://github.com/linuxserver/docker-webtop) — Webtop 基础架构
 - [devtop/base](https://cnb.cool/fuliai/devtop) — 基础镜像
+- [ChatGPT Linux 桌面版](https://cnb.cool/aican.do/chatgpt-desktop-linux) — codex桌面版
 - [fcitx5](https://fcitx-im.org/) — 中文输入法框架
 - [oh-my-zsh](https://ohmyz.sh/) — Shell 体验增强
