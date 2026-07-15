@@ -1,6 +1,6 @@
 # AI 部署指南 — WorkBuddy-DevTop
 
-> **本文件供 AI Agent 读取执行。** 当用户要求部署 workbuddy-devtop 时，AI 按以下步骤操作即可完成部署并生成访问链接。
+> **本文件供 AI Agent 读取执行。** 当用户要求部署 workbuddy-devtop 时，AI 按以下步骤操作即可完成部署并生成访问链接。所有回复使用中文。
 
 ---
 
