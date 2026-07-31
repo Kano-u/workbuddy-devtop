@@ -168,7 +168,7 @@ workbuddy-devtop/
 
 | 配置 | 说明 | 默认值 |
 |---|---|---|
-| `image` | 镜像地址 | `docker.cnb.cool/fuliai/devtop/base:v1.6` |
+| `image` | 镜像地址 | `docker.cnb.cool/fuliai/devtop/base:v1.8` |
 | `CUSTOM_USER` | 登录用户名 | `admin` |
 | `PASSWORD` | 登录密码 | 首次部署由 `deploy.sh` 随机生成 |
 | `PUID` / `PGID` | 容器内用户 UID/GID | `1000` / `1000` |
@@ -261,7 +261,7 @@ fcitx5 -d --replace
 
 ## 📋 镜像内容
 
-基于 `devtop/base:v1.6`（Ubuntu 26.04 LTS），预装：
+基于 `devtop/base:v1.8`（Ubuntu 26.04 LTS），预装：
 
 <details>
 <summary>点击展开完整清单</summary>

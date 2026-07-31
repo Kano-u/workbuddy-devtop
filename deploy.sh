@@ -87,7 +87,7 @@ WorkBuddy-DevTop 部署信息
 视频：https://www.bilibili.com/video/BV1zCTj6YE6o/
 
 🐳 容器名: workbuddy-devtop
-🐳 镜像: docker.cnb.cool/fuliai/devtop/base:v1.6
+🐳 镜像: docker.cnb.cool/fuliai/devtop/base:v1.8
 
 🛠️ 常用运维命令:
   cd ${SCRIPT_DIR}
