@@ -34,6 +34,8 @@
 
 AI 会读取 [DEPLOY.md](DEPLOY.md) 自动完成部署并生成访问链接。详见 [DEPLOY.md](DEPLOY.md)。
 
+![alt text](./assets/images/SnowShot_2026-08-01_01-43-05.jpg)
+
 ---
 
 ## 🚀 快速开始
